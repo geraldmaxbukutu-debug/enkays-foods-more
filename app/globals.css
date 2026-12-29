@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+  body { @apply min-h-screen bg-ink-50 font-sans text-ink-900 antialiased; }
+  h1, h2 { @apply font-display; }
+  ::selection { @apply bg-garri-300 text-ink-950; }
+  :focus-visible { outline: 3px solid #d9531e; outline-offset: 2px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-3 sm:px-5; }
+  .panel { @apply rounded-lg border border-ink-100 bg-white; }
+  .field { @apply w-full rounded-md border border-ink-200 bg-white px-3 py-2.5 text-base sm:text-sm focus:border-enkays-600; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-buy { @apply btn bg-palm-500 text-white hover:bg-palm-600; }
+  .btn-green { @apply btn bg-enkays-700 text-white hover:bg-enkays-800; }
+  .btn-line { @apply btn border border-ink-200 bg-white text-ink-900 hover:bg-ink-50; }
+  /* Shop price tag: notched left edge with a string hole */
+  .price-tag { clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); @apply relative bg-garri-300 py-1.5 pl-6 pr-3 font-display font-extrabold text-ink-950; }
+  .price-tag::before { content: ""; @apply absolute left-2.5 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-white; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+}
